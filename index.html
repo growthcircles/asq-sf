@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attachment Style Questionnaire (Short Form)</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --blue: #2563eb; --blue-hover: #1d4ed8; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: var(--ink); margin: 0; padding: 20px; background: #ffffff; }
+  .page { max-width: 700px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 24px; }
+  h1 { font-size: 1.5rem; margin: 0 0 6px 0; font-weight: 700; letter-spacing: 0.2px; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; }
+  .intro { font-size: 0.95rem; color: var(--muted); margin-top: 8px; }
+  .source-note { font-size: 0.78rem; color: var(--muted); margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+  label { display: block; font-weight: 600; margin: 0 0 6px 0; font-size: 0.95rem; }
+  input[type="text"], input[type="date"] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 520px) { .meta-grid { grid-template-columns: 1fr; } }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0 0 14px 0; background: #fafafa; }
+  legend { font-size: 0.95rem; font-weight: 700; padding: 0 6px; color: var(--ink); }
+  .options { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .opt { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 0.9rem; cursor: pointer; padding: 2px 0; }
+  .opt input { margin: 0; }
+  .opt:has(input:checked) { font-weight: 700; color: var(--blue); }
+  .required { color: #b91c1c; }
+  p.note { font-size: 0.9rem; color: var(--muted); margin: 8px 0 4px 0; }
+  button { font-size: 1rem; padding: 10px 18px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; font-weight: 600; }
+  button.primary { background: var(--blue); color: #fff; }
+  button.primary:hover { background: var(--blue-hover); }
+  button.secondary { background: #fff; border-color: var(--line); color: var(--ink); }
+  button.secondary:hover { background: #f3f4f6; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .alert { background: #fef3f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 12px; border-radius: 6px; margin-bottom: 16px; display: none; }
+  .alert b { display: block; margin-bottom: 4px; }
+  #results { display: none; margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: #fafafa; }
+  #results h2 { margin-top: 0; font-size: 1.25rem; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+  th { font-weight: 700; color: var(--muted); }
+  td.num { text-align: right; }
+  .range { color: var(--muted); font-size: 0.82rem; }
+  .conclusion { margin-top: 16px; padding: 12px; background: #fff; border-left: 4px solid var(--line); border-radius: 0 6px 6px 0; }
+  .conclusion p { margin: 4px 0; }
+  .download-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  @media print { button, .actions, .download-actions { display: none; } #results { display: block !important; border: none; padding: 0; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>Attachment Style Questionnaire (Short Form)</h1>
+<div class="subtitle">A short self-reflection about your relationships &middot; 29 statements</div>
+<p class="intro">There are no right or wrong answers. For each statement, choose how much you agree or disagree based on how you truly feel. It should take about 5 to 10 minutes.</p>
+<div class="source-note">Based on the Attachment Style Questionnaire - Short Form (ASQ-SF) from novopsych.com. Developer reference: Alexander, R., Feeney, J., Hohaus, L. &amp; Noller, P. (2001). Attachment style and coping resources as predictors of coping strategies in the transition to parenthood. Personal Relationships, 8(2), 137-152.</div>
+</header>
+
+<form id="asq-form" novalidate>
+<div class="meta-grid">
+<div><label for="respondent">Your name</label><input type="text" id="respondent" placeholder="Your name"></div>
+<div><label for="assessment-date">Date</label><input type="date" id="assessment-date"></div>
+</div>
+
+<p class="note">Read each statement and pick the number that best matches how you feel. Answer all 29 statements before seeing your results.</p>
+
+<fieldset id="q-wrap-1">
+<legend id="q1-legend">1. I feel confident that other people will be there for me when I need them</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q1" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q1" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q1" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q1" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q1" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q1" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-2">
+<legend id="q2-legend">2. I prefer to depend on myself rather than other people</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q2" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q2" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q2" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q2" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q2" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q2" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-3">
+<legend id="q3-legend">3. I prefer to keep to myself</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q3" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q3" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q3" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q3" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q3" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q3" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-4">
+<legend id="q4-legend">4. Achieving things is more important than building relationships</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q4" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q4" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q4" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q4" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q4" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q4" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-5">
+<legend id="q5-legend">5. Doing your best is more important than getting on with others</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q5" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q5" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q5" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q5" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q5" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q5" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-6">
+<legend id="q6-legend">6. If you've got a job to do, you should do it no matter who gets hurt</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q6" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q6" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q6" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q6" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q6" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q6" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-7">
+<legend id="q7-legend">7. It's important to me that others like me</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q7" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q7" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q7" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q7" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q7" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q7" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-8">
+<legend id="q8-legend">8. I find it hard to make a decision unless I know what other people think</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q8" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q8" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q8" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q8" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q8" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q8" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-9">
+<legend id="q9-legend">9. My relationships with others are generally superficial</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q9" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q9" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q9" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q9" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q9" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q9" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-10">
+<legend id="q10-legend">10. Sometimes I think I am no good at all</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q10" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q10" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q10" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q10" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q10" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q10" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-11">
+<legend id="q11-legend">11. I find it hard to trust other people</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q11" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q11" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q11" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q11" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q11" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q11" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-12">
+<legend id="q12-legend">12. I find it difficult to depend on others</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q12" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q12" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q12" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q12" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q12" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q12" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-13">
+<legend id="q13-legend">13. I find that others are reluctant to get as close as I would like</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q13" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q13" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q13" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q13" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q13" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q13" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-14">
+<legend id="q14-legend">14. I find it relatively easy to get close to other people</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q14" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q14" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q14" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q14" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q14" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q14" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-15">
+<legend id="q15-legend">15. I find it easy to trust others</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q15" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q15" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q15" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q15" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q15" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q15" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-16">
+<legend id="q16-legend">16. I feel comfortable depending on other people</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q16" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q16" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q16" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q16" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q16" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q16" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-17">
+<legend id="q17-legend">17. I worry that others won't care about me as much as I care about them</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q17" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q17" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q17" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q17" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q17" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q17" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-18">
+<legend id="q18-legend">18. I worry about people getting too close</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q18" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q18" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q18" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q18" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q18" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q18" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-19">
+<legend id="q19-legend">19. I worry that I won't measure up to other people</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q19" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q19" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q19" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q19" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q19" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q19" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-20">
+<legend id="q20-legend">20. I have mixed feelings about being close to others</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q20" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q20" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q20" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q20" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q20" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q20" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-21">
+<legend id="q21-legend">21. I wonder why people would want to be involved with me</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q21" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q21" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q21" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q21" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q21" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q21" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-22">
+<legend id="q22-legend">22. I worry a lot about my relationships</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q22" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q22" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q22" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q22" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q22" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q22" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-23">
+<legend id="q23-legend">23. I wonder how I would cope without someone to love me</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q23" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q23" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q23" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q23" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q23" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q23" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-24">
+<legend id="q24-legend">24. I feel confident about relating to others</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q24" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q24" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q24" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q24" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q24" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q24" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-25">
+<legend id="q25-legend">25. I often feel left out or alone</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q25" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q25" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q25" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q25" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q25" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q25" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-26">
+<legend id="q26-legend">26. I often worry that I do not really fit in with other people</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q26" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q26" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q26" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q26" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q26" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q26" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-27">
+<legend id="q27-legend">27. Other people have their own problems, so I don't bother them with mine</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q27" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q27" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q27" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q27" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q27" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q27" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-28">
+<legend id="q28-legend">28. If something is bothering me, others are generally aware and concerned</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q28" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q28" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q28" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q28" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q28" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q28" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+<fieldset id="q-wrap-29">
+<legend id="q29-legend">29. I am confident that other people will like and respect me</legend>
+<div class="options">
+<label class="opt"><input type="radio" name="q29" value="1">1 Strongly disagree</label>
+<label class="opt"><input type="radio" name="q29" value="2">2 Disagree</label>
+<label class="opt"><input type="radio" name="q29" value="3">3 Slightly disagree</label>
+<label class="opt"><input type="radio" name="q29" value="4">4 Slightly agree</label>
+<label class="opt"><input type="radio" name="q29" value="5">5 Agree</label>
+<label class="opt"><input type="radio" name="q29" value="6">6 Strongly agree</label>
+</div>
+</fieldset>
+</form>
+
+<div class="actions">
+<button type="button" id="compute" class="primary">See my results</button>
+<button type="button" id="reset" class="secondary">Start again</button>
+</div>
+<div id="alert" class="alert"></div>
+
+<section id="results" aria-live="polite" role="region" aria-labelledby="results-heading">
+<h2 id="results-heading">Your results</h2>
+<p id="results-meta"></p>
+<h3 style="margin:16px 0 8px 0;font-size:1rem;">Subscale scores</h3>
+<table id="sub-table"><thead><tr><th>Area</th><th class="num">Your score</th><th class="num">Possible range</th></tr></thead><tbody></tbody></table>
+
+<h3 style="margin:20px 0 8px 0;font-size:1rem;">Two main scores</h3>
+<table id="attach-table"><thead><tr><th>Score</th><th class="num">Your score</th><th class="num">Possible range</th></tr></thead><tbody></tbody></table>
+
+<div class="download-actions">
+<button type="button" id="download" class="secondary">Download results (JSON)</button>
+<button type="button" id="print" class="secondary">Print results</button>
+</div>
+
+<div class="conclusion">
+<p><strong>Independence score.</strong> A higher score suggests you tend to rely on yourself and keep some emotional distance in relationships.</p>
+<p><strong>Concern score.</strong> A higher score suggests you think about relationships a lot and may seek reassurance from others.</p>
+<p>There is no single overall total. These results are for self-reflection and are not a diagnosis. If you would like to discuss them, you can share them with a qualified professional.</p>
+</div>
+</section>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  const REVERSE = new Set([15, 16, 26]);
+
+  const ITEMS = [
+    { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 },
+    { id: 7 }, { id: 8 }, { id: 9 }, { id: 10 }, { id: 11 }, { id: 12 },
+    { id: 13 }, { id: 14 }, { id: 15 }, { id: 16 }, { id: 17 }, { id: 18 },
+    { id: 19 }, { id: 20 }, { id: 21 }, { id: 22 }, { id: 23 }, { id: 24 },
+    { id: 25 }, { id: 26 }, { id: 27 }, { id: 28 }, { id: 29 }
+  ];
+
+  const SUBSCALES = [
+    { key: "dwc", label: "Comfort with closeness", items: [2, 3, 11, 12, 15, 16, 18, 20, 27], min: 9, max: 54 },
+    { key: "rs", label: "Relationships as a priority", items: [4, 5, 6, 9], min: 4, max: 24 },
+    { key: "pr", label: "Thinking about relationships", items: [13, 17, 22, 23, 25], min: 5, max: 30 },
+    { key: "na", label: "Wanting others to like you", items: [7, 8, 10, 19, 21], min: 5, max: 30 },
+    { key: "ci", label: "Confidence with people", items: [1, 14, 24, 26, 28, 29], min: 6, max: 36 }
+  ];
+
+  let lastResults = null;
+
+  function scoredValue(raw, id) {
+    return REVERSE.has(id) ? 7 - raw : raw;
+  }
+
+  function sum(ids, scored) {
+    return ids.reduce(function (t, id) { return t + scored[id]; }, 0);
+  }
+
+  function compute() {
+    const alertBox = document.getElementById("alert");
+    alertBox.style.display = "none";
+
+    const raw = {};
+    const missing = [];
+    ITEMS.forEach(function (item) {
+      const checked = document.querySelector('input[name="q' + item.id + '"]:checked');
+      if (checked) {
+        raw[item.id] = parseInt(checked.value, 10);
+      } else {
+        missing.push(item.id);
+      }
+    });
+
+    if (missing.length > 0) {
+      alertBox.innerHTML = "<b>Please answer every statement before seeing your results.</b><br>Missed statements: " + missing.join(", ") + ".";
+      alertBox.style.display = "block";
+      const first = document.getElementById("q" + missing[0] + "-1");
+      if (first) { first.focus({ preventScroll: true }); }
+      return;
+    }
+
+    const scored = {};
+    ITEMS.forEach(function (item) {
+      scored[item.id] = scoredValue(raw[item.id], item.id);
+    });
+
+    const subscales = SUBSCALES.map(function (s) {
+      const score = sum(s.items, scored);
+      return { key: s.key, label: s.label, score: score, min: s.min, max: s.max };
+    });
+
+    const dwc = subscales.find(function (s) { return s.key === "dwc"; }).score;
+    const rs = subscales.find(function (s) { return s.key === "rs"; }).score;
+    const pr = subscales.find(function (s) { return s.key === "pr"; }).score;
+    const na = subscales.find(function (s) { return s.key === "na"; }).score;
+
+    const avoidant = dwc + rs - (raw[1] + raw[14] + raw[28]);
+    const anxious = pr + na - (raw[24] + raw[26] + raw[29]);
+
+    lastResults = { raw, scored, subscales, avoidant, anxious };
+
+    const respondent = document.getElementById("respondent").value.trim() || "Not recorded";
+    const date = document.getElementById("assessment-date").value || "Not recorded";
+    document.getElementById("results-meta").textContent = "Name: " + respondent + " &middot; Date: " + date;
+
+    const subBody = document.querySelector("#sub-table tbody");
+    subBody.innerHTML = "";
+    subscales.forEach(function (s) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + s.label + "</td><td class=\"num\">" + s.score + "</td><td class=\"num range\">" + s.min + " to " + s.max + "</td>";
+      subBody.appendChild(tr);
+    });
+
+    const attBody = document.querySelector("#attach-table tbody");
+    attBody.innerHTML = "";
+    [
+      { label: "Independence score", score: avoidant, range: "-5 to 75" },
+      { label: "Concern score", score: anxious, range: "-8 to 57" }
+    ].forEach(function (s) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + s.label + "</td><td class=\"num\">" + s.score + "</td><td class=\"num range\">" + s.range + "</td>";
+      attBody.appendChild(tr);
+    });
+
+    const results = document.getElementById("results");
+    results.style.display = "block";
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("results-heading").focus({ preventScroll: true });
+  }
+
+  function downloadJSON() {
+    const respondent = document.getElementById("respondent").value.trim();
+    const date = document.getElementById("assessment-date").value;
+
+    const raw = {};
+    ITEMS.forEach(function (item) {
+      const checked = document.querySelector('input[name="q' + item.id + '"]:checked');
+      raw[item.id] = checked ? parseInt(checked.value, 10) : null;
+    });
+
+    const payload = {
+      measure: "ASQ-SF",
+      name: respondent,
+      date: date,
+      computedAt: new Date().toISOString(),
+      rawResponses: raw,
+      scores: lastResults || null
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "asq-sf-results-" + (respondent || "respondent") + "-" + (date || "undated") + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function resetForm() {
+    document.getElementById("asq-form").reset();
+    document.getElementById("results").style.display = "none";
+    document.getElementById("alert").style.display = "none";
+    lastResults = null;
+  }
+
+  document.getElementById("assessment-date").valueAsDate = new Date();
+  document.getElementById("compute").addEventListener("click", compute);
+  document.getElementById("download").addEventListener("click", downloadJSON);
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  document.getElementById("reset").addEventListener("click", resetForm);
+})();
+</script>
+</body>
+</html>
